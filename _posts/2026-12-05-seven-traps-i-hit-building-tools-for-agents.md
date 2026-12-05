@@ -5,7 +5,6 @@ summary: >-
   break assumptions that hold for a single agent. These are the traps I ran
   into, and what I do about each now.
 date: 2026-12-05 12:00:00 +0000
-published: false
 ---
 
 Most of these came from one plugin that lets agent sessions start helpers and
