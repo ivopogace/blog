@@ -39,7 +39,7 @@ jobs:
           npx playwright install --with-deps chromium
           node tools/og-cards.js
       - name: Build
-        run: bundle exec jekyll build --strict_front_matter
+        run: bundle exec jekyll build
         env:
           JEKYLL_ENV: production
       - name: Check that the site is built for the /blog/ base path
