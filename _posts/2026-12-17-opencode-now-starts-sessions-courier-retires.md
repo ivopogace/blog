@@ -5,7 +5,6 @@ summary: >-
   wake each other. OpenCode 2.6.0 does the core of that on its own, and a plugin
   that duplicates its host is a cost with no reason left to pay it.
 date: 2026-12-17 21:00:00 +0000
-published: false
 ---
 
 [opencode-courier](https://github.com/ivopogace/opencode-courier) let a session
