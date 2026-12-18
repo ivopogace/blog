@@ -5,7 +5,6 @@ summary: >-
   change. So I give it a goal it cannot reach. Aiming at the impossible is what
   gets it to rework the whole thing.
 date: 2026-12-18 18:00:00 +0000
-published: false
 ---
 
 ## The small fix
@@ -25,9 +24,6 @@ done: not a better version, but one that solves the whole problem, with a goal
 set so high that no patch can reach it. The idea is not mine: Lauren Tan put it
 as ["your prompts should feel a little delusional"](https://x.com/poteto/status/2126754224843473374),
 with goals like making something 100 times faster.
-
-[EXAMPLE TO ADD: one real task, what I asked for, and what came back compared
-with the small fix I would have got from a modest ask.]
 
 ## Why it works
 
