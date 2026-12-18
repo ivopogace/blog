@@ -22,7 +22,9 @@ anything. The model does what it was asked, and no more.
 
 So I stopped asking for what I expect to get. I ask for more than I think can be
 done: not a better version, but one that solves the whole problem, with a goal
-set so high that no patch can reach it.
+set so high that no patch can reach it. The idea is not mine: Lauren Tan put it
+as ["your prompts should feel a little delusional"](https://x.com/poteto/status/2126754224843473374),
+with goals like making something 100 times faster.
 
 [EXAMPLE TO ADD: one real task, what I asked for, and what came back compared
 with the small fix I would have got from a modest ask.]
