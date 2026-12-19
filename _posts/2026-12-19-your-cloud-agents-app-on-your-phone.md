@@ -4,8 +4,7 @@ summary: >-
   A coding agent in a cloud VM builds an app nobody can open. ai-sdlc-preview
   puts it on a link you can open on a phone in about a minute, with nothing
   hosted, and turns every complaint you make into an issue the agent can fix.
-date: 2026-12-19 12:00:00 +0000
-published: false
+date: 2026-12-19 15:00:00 +0000
 ---
 
 A lot of agentic coding now happens in a cloud session of Claude Code or
@@ -89,6 +88,8 @@ In OpenCode, add the ai-sdlc repository to your plugins.
 
 It is new. It has unit tests, a mutation check and three live runs with one
 model, the last of which passed every check in 56 seconds. The cloud side has
-run in Claude Code, not yet in Codex, and it has not yet run in OpenCode. But
+run in Claude Code, not yet in Codex, and it has not yet run in OpenCode. A
+link from a cloud session also lives only while that session is awake: when
+the VM goes idle, the link goes with it. But
 the loop it closes, from "huh, that's broken" on a phone to a proven fix and
 back to the phone, is the piece of agentic coding I was missing.
