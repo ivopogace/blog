@@ -38,15 +38,18 @@ one change that fixes it and, for a bug, a check that fails today.
 Here is the skill's own test app, a sign-up page with one real bug, opened on
 its public link at iPhone size from a cloud session:
 
-![A sign-up form on an OpenTunnel link at phone size: the email a+b@example.com is entered, and after submitting, the page says "That email address is invalid."]({{ '/assets/images/your-cloud-agents-app-on-your-phone/signup-on-phone.png' | relative_url }})
+![A sign-up form on an OpenTunnel link at phone size: the valid address jane+shop@example.com is entered, and after submitting, the page says "That email address is invalid."]({{ '/assets/images/your-cloud-agents-app-on-your-phone/signup-on-phone.png' | relative_url }})
 
-The finding the agent writes for it looks like this, shortened:
+`jane+shop@example.com` is a perfectly valid address; many people use a `+`
+to sort their mail. The app refuses it anyway. The finding the agent writes
+for it looks like this, shortened:
 
 ```
-## Sign-up refuses an email with a +
+## Sign-up refuses valid emails that contain a +
 Verdict: bug
-Cause: server.js:8, the email check refuses a valid address
-Check: a sign-up with a+b@example.com on localhost succeeds
+Cause: server.js:9, the pattern /^[a-z0-9.]+@.../ has no +,
+       so jane+shop@example.com is called invalid
+Check: a sign-up with jane+shop@example.com on localhost succeeds
 ```
 
 When you say you are done, the link dies for good and every finding is
