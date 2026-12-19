@@ -3,8 +3,8 @@ title: Your localhost on your phone, in one command
 summary: >-
   I built ai-sdlc-preview, a skill that puts the app my agent is building on a
   link I can open on my phone. I use it like a stranger would and say what bugs
-  me, and every complaint comes back reproduced, explained and written as an
-  issue my agent can fix.
+  me, and every complaint comes back as an issue my agent can fix. It works
+  from a cloud VM too, with nothing hosted.
 date: 2026-12-19 12:00:00 +0000
 published: false
 ---
@@ -15,15 +15,18 @@ me whether the app feels right in my hand, on a phone, used the way a stranger
 would use it. Getting an app from localhost onto a phone usually means a
 deploy, a staging server, or setting up a tunnel by hand.
 
+It gets worse when the agent works in the cloud. In a cloud session of Claude
+Code or Codex, the app runs in a VM I cannot open in a browser at all. The
+code is there and the tests pass, but I never see the app until I host it
+somewhere.
+
 ## One command
 
 So I built a skill for it. I type `/ai-sdlc-preview` and, within a minute, I
 have a link. The agent finds how the repository starts, from its README or its
-scripts, across Node frameworks, Docker Compose, Spring Boot, Django, Rails,
-Go, Rust, .NET and more. It starts the app, puts it behind a random
+scripts, for any stack and any port. It starts the app, puts it behind a random
 [OpenTunnel](https://github.com/anomalyco/opentunnel) link, and checks that
-link from outside before handing it to me. If a dev server blocks the public
-host, it names the setting and fixes it.
+link from outside before handing it to me.
 
 ```
 /ai-sdlc-preview             find how this repository starts
@@ -46,6 +49,13 @@ tunnel. The issue goes straight into one of the
 the check red, makes it green and hands back a merge-ready pull request. After
 the merge I preview again and watch the fix work on the same phone.
 
+## Works from a cloud VM
+
+The link goes out from wherever the agent runs, so the VM does not need to
+be reachable. Its network only has to allow `opentunnel.xyz`. I read this very
+post as a draft that way: a cloud session of Claude Code served the blog with
+the draft in it, and the preview link let me read it from anywhere, with nothing hosted.
+
 ## The boring parts are a script
 
 A public link from my laptop has to be handled carefully, so the agent does
@@ -67,7 +77,7 @@ your project. In Claude Code:
 
 In OpenCode, add the ai-sdlc repository to your plugins. It has been tested
 with unit tests, a mutation check and three live runs with one model, the last
-of which passed every check in 56 seconds. The agent's own checks use curl
+of which passed every check in 56 seconds. I have tried the cloud side in Claude Code, not yet in Codex. The agent's own checks use curl
 and a headless browser at phone size; the skill has not yet been run in
 OpenCode, and the live runs did not use a real phone. But the loop it closes, from "huh, that's
 broken" on my phone to a proven fix and back to my phone, is the part of
