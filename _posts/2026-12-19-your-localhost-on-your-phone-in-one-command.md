@@ -1,9 +1,9 @@
 ---
 title: Your localhost on your phone, in one command
 summary: >-
-  I built ai-sdlc-preview, a skill that puts the app my agent is building on a
-  link I can open on my phone. I use it like a stranger would and say what bugs
-  me, and every complaint comes back as an issue my agent can fix. It works
+  I built ai-sdlc-preview, a skill that puts the app your agent is building on
+  a link you can open on a phone. Use it like a stranger would, say what bugs
+  you, and every complaint comes back as an issue the agent can fix. It works
   from a cloud VM too, with nothing hosted.
 date: 2026-12-19 12:00:00 +0000
 published: false
@@ -47,21 +47,20 @@ an issue with a check that fails today. That is what makes it more than a
 tunnel. The issue goes straight into one of the
 [ai-sdlc](https://github.com/ivopogace/ai-sdlc) delivery loops, which proves
 the check red, makes it green and hands back a merge-ready pull request. After
-the merge I preview again and watch the fix work on the same phone.
+the merge, preview again and watch the fix work on the same phone.
 
 ## Works from a cloud VM
 
 The link goes out from wherever the agent runs, so the VM does not need to
-be reachable. Its network only has to allow `opentunnel.xyz`. I read this very
-post as a draft that way: a cloud session of Claude Code served the blog with
-the draft in it, and the preview link let me read it from anywhere, with nothing hosted.
+be reachable. Its network only has to allow `opentunnel.xyz`. This post was reviewed
+that way: a cloud session of Claude Code served the blog with the draft in it,
+and the preview link opened it, with nothing hosted.
 
 ## The boring parts are a script
 
-A public link from my laptop has to be handled carefully, so the agent does
-not handle it by hand. A helper script runs the app in its own process group,
-gives each repository its own tunnel so one I already run is never touched,
-and only calls a session closed once the URL stops answering. If the agent
+A public link needs care, so the agent does not open or close it by hand. A
+helper script runs the app in its own process group, gives each repository its
+own tunnel so any other tunnel on the machine is never touched, and only calls a session closed once the URL stops answering. If the agent
 never gets to the end, a watchdog closes the link after four hours. The
 README also spells out what the relay can see, and what that means for the
 GDPR before you share a link with anyone else.
@@ -77,8 +76,9 @@ your project. In Claude Code:
 
 In OpenCode, add the ai-sdlc repository to your plugins. It has been tested
 with unit tests, a mutation check and three live runs with one model, the last
-of which passed every check in 56 seconds. I have tried the cloud side in Claude Code, not yet in Codex. The agent's own checks use curl
-and a headless browser at phone size; the skill has not yet been run in
-OpenCode, and the live runs did not use a real phone. But the loop it closes, from "huh, that's
-broken" on my phone to a proven fix and back to my phone, is the part of
+of which passed every check in 56 seconds. The cloud side has been tried in
+Claude Code, not yet in Codex. The agent's own checks use curl and a headless
+browser at phone size; the skill has not yet been run in OpenCode, and the
+live runs did not use a real phone. But the loop it closes, from "huh, that's
+broken" on a phone to a proven fix and back to the phone, is the part of
 agentic coding I was missing.
