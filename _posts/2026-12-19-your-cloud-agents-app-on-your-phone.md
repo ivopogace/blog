@@ -33,8 +33,14 @@ Then you use the app like a stranger would, and say what is wrong in plain
 words: "sign-up refuses my email". The agent reproduces it on the same link,
 finds the line that causes it and gives a straight verdict: a bug, a design
 critique, or "couldn't reproduce, here's what I tried". Each comes with the
-one change that fixes it and, for a bug, a check that fails today. A finding
-looks like this, shortened:
+one change that fixes it and, for a bug, a check that fails today.
+
+Here is the skill's own test app, a sign-up page with one real bug, opened on
+its public link at iPhone size from a cloud session:
+
+![A sign-up form on an OpenTunnel link at phone size: the email a+b@example.com is entered, and after submitting, the page says "That email address is invalid."]({{ '/assets/images/your-cloud-agents-app-on-your-phone/signup-on-phone.png' | relative_url }})
+
+The finding the agent writes for it looks like this, shortened:
 
 ```
 ## Sign-up refuses an email with a +
@@ -56,9 +62,16 @@ A public link needs care, so the agent never opens or closes it by hand. A
 script does: the app runs in its own process group, each repository gets its
 own tunnel so nothing else on the machine is touched, and a session only
 counts as closed once the URL stops answering. If the agent never gets that
-far, a watchdog closes the link after four hours. The README spells out what
-the relay can see, and what that means under the GDPR, before you share a link
-with anyone.
+far, a watchdog closes the link after four hours. This is what `down` printed
+when that test session ended:
+
+```
+"closed": true, "service": "stopped", "leftovers": [],
+"dead": true, "appStopped": true
+```
+
+The README spells out what the relay can see, and what that means under the
+GDPR, before you share a link with anyone.
 
 ## Try it
 
