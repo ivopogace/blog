@@ -1,32 +1,36 @@
 ---
 title: Your localhost on your phone, in one command
 summary: >-
-  I built ai-sdlc-preview, a skill that puts the app your agent is building on
-  a link you can open on a phone. Use it like a stranger would, say what bugs
-  you, and every complaint comes back as an issue the agent can fix. It works
-  from a cloud VM too, with nothing hosted.
+  When a coding agent works in a cloud VM, the app it builds runs where you
+  cannot open it. I built ai-sdlc-preview to fix that: one command puts the app
+  on a link you can open on a phone, with nothing hosted, and every complaint
+  comes back as an issue the agent can fix.
 date: 2026-12-19 12:00:00 +0000
 published: false
 ---
 
-My coding agent is fast at writing code. It checks its work with tests and a
-headless browser, and that tells it whether the code works. It does not tell
-me whether the app feels right in my hand, on a phone, used the way a stranger
-would use it. Getting an app from localhost onto a phone usually means a
-deploy, a staging server, or setting up a tunnel by hand.
+A lot of agentic coding now runs in the cloud, in a cloud session of Claude
+Code or Codex. The agent writes the code, the tests pass, and the app runs in
+a VM you cannot open in a browser at all. To see it, you have to deploy it
+somewhere first.
 
-It gets worse when the agent works in the cloud. In a cloud session of Claude
-Code or Codex, the app runs in a VM I cannot open in a browser at all. The
-code is there and the tests pass, but I never see the app until I host it
-somewhere.
+On a local machine the gap is smaller, but it is still there. Tests and a
+headless browser tell the agent whether the code works. They do not tell you
+whether the app feels right in your hand, on a phone, used the way a stranger
+would use it.
 
-## One command
+## One command, from anywhere
 
 So I built a skill for it. I type `/ai-sdlc-preview` and, within a minute, I
 have a link. The agent finds how the repository starts, from its README or its
 scripts, for any stack and any port. It starts the app, puts it behind a random
 [OpenTunnel](https://github.com/anomalyco/opentunnel) link, and checks that
 link from outside before handing it to me.
+
+The link goes out from wherever the agent runs, so a cloud VM does not need to
+be reachable; its network only has to allow `opentunnel.xyz`. This post was
+reviewed that way: a cloud session of Claude Code served the blog with the
+draft in it, and the preview link opened it, with nothing hosted.
 
 ```
 /ai-sdlc-preview             find how this repository starts
@@ -48,13 +52,6 @@ tunnel. The issue goes straight into one of the
 [ai-sdlc](https://github.com/ivopogace/ai-sdlc) delivery loops, which proves
 the check red, makes it green and hands back a merge-ready pull request. After
 the merge, preview again and watch the fix work on the same phone.
-
-## Works from a cloud VM
-
-The link goes out from wherever the agent runs, so the VM does not need to
-be reachable. Its network only has to allow `opentunnel.xyz`. This post was reviewed
-that way: a cloud session of Claude Code served the blog with the draft in it,
-and the preview link opened it, with nothing hosted.
 
 ## The boring parts are a script
 
