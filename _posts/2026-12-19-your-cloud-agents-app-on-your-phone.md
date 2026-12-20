@@ -101,3 +101,9 @@ link from a cloud session also lives only while that session is awake: when
 the VM goes idle, the link goes with it. But
 the loop it closes, from "huh, that's broken" on a phone to a proven fix and
 back to the phone, is the piece of agentic coding I was missing.
+
+## If it helped
+
+If the preview skill saved you a deploy, a star on
+[ivopogace/ai-sdlc](https://github.com/ivopogace/ai-sdlc) helps other people
+find it. Bugs and ideas are welcome as issues there.
