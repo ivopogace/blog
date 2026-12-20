@@ -84,7 +84,15 @@ your project. In Claude Code:
 /plugin install ai-sdlc-preview --marketplace ivopogace/ai-sdlc
 ```
 
-In OpenCode, add the ai-sdlc repository to your plugins.
+In OpenCode, add this to the `plugins` list in
+`~/.config/opencode/opencode.json`, which loads only the preview skill:
+
+```json
+{
+  "package": "ai-sdlc@git+https://github.com/ivopogace/ai-sdlc.git",
+  "options": { "loops": ["preview"] }
+}
+```
 
 It is new. It has unit tests, a mutation check and three live runs with one
 model, the last of which passed every check in 56 seconds. The cloud side has
